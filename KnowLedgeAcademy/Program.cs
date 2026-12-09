@@ -24,7 +24,9 @@ namespace KnowLedgeAcademy
             
             //DisplayEnrollments(context);
 
-            DisplayCoursesWithPriceGreaterThan(context, 200m);
+            //DisplayCoursesWithPriceGreaterThan(context, 200m);
+
+            DisplayCoursesOrderedByDuration(context);
         }
         static void AddData(ApplicationDbContext context)
         {
@@ -129,7 +131,7 @@ namespace KnowLedgeAcademy
                 Console.WriteLine($"Instructor: {instructor.Name} ({instructor.Email})");
                 foreach (var course in instructor.Courses)
                 {
-                    Console.WriteLine($"\tCourse: {course.Title}, Price: {course.Price}, Duration: {course.Duration} days");
+                    Console.WriteLine($"\tCourse: {course.Title}, Price: {course.Price}, Duration: {course.Duration} hours");
                 }
             }
         }
@@ -159,5 +161,13 @@ namespace KnowLedgeAcademy
             }
         }
 
+        static void DisplayCoursesOrderedByDuration(ApplicationDbContext context)
+        {
+            var result = context.Courses.OrderBy(c => c.Duration).ToList();
+            foreach (var course in result)
+            {
+                Console.WriteLine($"IdCourse: {course.CourseId}, Title: {course.Title}, Duration: {course.Duration} hours, Price: {course.Price}, InstructorId: {course.InstructorId}");
+            }
+        }
     }
 }
