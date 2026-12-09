@@ -10,7 +10,9 @@ namespace KnowLedgeAcademy
         {
             using var context = new ApplicationDbContext();
 
-            AddData(context);
+            //AddData(context);
+
+            //RaisePrice(context, 70);
 
         }
         static void AddData(ApplicationDbContext context)
@@ -20,7 +22,7 @@ namespace KnowLedgeAcademy
                 new Instructor { InstructorId = 11, Name = "Jessy Emad", Email = "jessy.emad@knowledgeacademy.com" }
             );
 
-            context.Cources.AddRange(
+            context.Courses.AddRange(
                 new Course { CourseId = 70, Title = "C# Fundamentals", Price = 150m, Duration = 30, InstructorId = 10 },
                 new Course { CourseId = 71, Title = "ASP.NET Core Web API", Price = 300m, Duration = 45, InstructorId = 10 },
                 new Course { CourseId = 72, Title = "SQL Server Essentials", Price = 200m, Duration = 25, InstructorId = 11 },
@@ -43,6 +45,21 @@ namespace KnowLedgeAcademy
             );
 
             context.SaveChanges();
+        }
+
+        static void RaisePrice(ApplicationDbContext context, int courseId)
+        {
+            var course = context.Courses.Find(courseId);
+            if (course != null)
+            {
+                course.Price *= 1.2m;
+                context.SaveChanges();
+                Console.WriteLine($"Price for course with ID {courseId} has been raised to {course.Price}");
+            }
+            else
+            {
+                Console.WriteLine($"Course with ID {courseId} not found.");
+            }
         }
     }
 }

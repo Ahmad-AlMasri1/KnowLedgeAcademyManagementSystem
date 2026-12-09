@@ -38,7 +38,7 @@ namespace KnowLedgeAcademy.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Cources",
+                name: "Courses",
                 columns: table => new
                 {
                     CourseId = table.Column<int>(type: "int", nullable: false),
@@ -49,9 +49,9 @@ namespace KnowLedgeAcademy.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Cources", x => x.CourseId);
+                    table.PrimaryKey("PK_Courses", x => x.CourseId);
                     table.ForeignKey(
-                        name: "FK_Cources_Instructors_InstructorId",
+                        name: "FK_Courses_Instructors_InstructorId",
                         column: x => x.InstructorId,
                         principalTable: "Instructors",
                         principalColumn: "InstructorId",
@@ -71,9 +71,9 @@ namespace KnowLedgeAcademy.Migrations
                 {
                     table.PrimaryKey("PK_Enrollments", x => new { x.StudentId, x.CourseId });
                     table.ForeignKey(
-                        name: "FK_Enrollments_Cources_CourseId",
+                        name: "FK_Enrollments_Courses_CourseId",
                         column: x => x.CourseId,
-                        principalTable: "Cources",
+                        principalTable: "Courses",
                         principalColumn: "CourseId",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
@@ -85,8 +85,8 @@ namespace KnowLedgeAcademy.Migrations
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_Cources_InstructorId",
-                table: "Cources",
+                name: "IX_Courses_InstructorId",
+                table: "Courses",
                 column: "InstructorId");
 
             migrationBuilder.CreateIndex(
@@ -102,7 +102,7 @@ namespace KnowLedgeAcademy.Migrations
                 name: "Enrollments");
 
             migrationBuilder.DropTable(
-                name: "Cources");
+                name: "Courses");
 
             migrationBuilder.DropTable(
                 name: "Students");

@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace KnowLedgeAcademy.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261209060701_Initial")]
+    [Migration("20261209063647_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -48,7 +48,7 @@ namespace KnowLedgeAcademy.Migrations
 
                     b.HasIndex("InstructorId");
 
-                    b.ToTable("Cources");
+                    b.ToTable("Courses");
                 });
 
             modelBuilder.Entity("KnowLedgeAcademy.Models.Enrollment", b =>

@@ -45,7 +45,7 @@ namespace KnowLedgeAcademy.Migrations
 
                     b.HasIndex("InstructorId");
 
-                    b.ToTable("Cources");
+                    b.ToTable("Courses");
                 });
 
             modelBuilder.Entity("KnowLedgeAcademy.Models.Enrollment", b =>
