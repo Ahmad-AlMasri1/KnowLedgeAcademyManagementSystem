@@ -31,7 +31,7 @@ namespace KnowLedgeAcademy
             //DisplayStudentsOrderedByNameAndLessThanAge(context, 25);
 
             //DisplayCoursesToInstructor(context, 10);
-
+           
         }
         static void AddData(ApplicationDbContext context)
         {
@@ -117,8 +117,6 @@ namespace KnowLedgeAcademy
             if(student != null)
             {
                 context.Students.Remove(student);
-                var enrollments = context.Enrollments.Where(e => e.StudentId == studentId).ToList();
-                context.Enrollments.RemoveRange(enrollments);
                 context.SaveChanges();
                 Console.WriteLine($"Student with ID {studentId} has been removed.");
             }
