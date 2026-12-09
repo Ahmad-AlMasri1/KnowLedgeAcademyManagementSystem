@@ -18,6 +18,8 @@ namespace KnowLedgeAcademy
 
             //RemoveEnrollment(context, 100, 71);
 
+            //RemoveStudent(context, 102);
+
 
         }
         static void AddData(ApplicationDbContext context)
@@ -95,6 +97,23 @@ namespace KnowLedgeAcademy
             else
             {
                 Console.WriteLine($"Enrollment for student with ID {studentId} in course with ID {courseId} not found.");
+            }
+        }
+
+        static void RemoveStudent(ApplicationDbContext context, int studentId)
+        {
+            var student = context.Students.Find(studentId);
+            if(student != null)
+            {
+                context.Students.Remove(student);
+                var enrollments = context.Enrollments.Where(e => e.StudentId == studentId).ToList();
+                context.Enrollments.RemoveRange(enrollments);
+                context.SaveChanges();
+                Console.WriteLine($"Student with ID {studentId} has been removed.");
+            }
+            else
+            {
+                Console.WriteLine($"Student with ID {studentId} not found.");
             }
         }
     }
