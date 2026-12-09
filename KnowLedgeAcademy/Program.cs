@@ -16,6 +16,9 @@ namespace KnowLedgeAcademy
 
             //SetGrade(context, 101, 70, 90.5m);
 
+            //RemoveEnrollment(context, 100, 71);
+
+
         }
         static void AddData(ApplicationDbContext context)
         {
@@ -72,6 +75,22 @@ namespace KnowLedgeAcademy
                 enrollment.Grade = grade;
                 context.SaveChanges();
                 Console.WriteLine($"Grade for student with ID {studentId} in course with ID {courseId} has been set to {grade}");
+            }
+            else
+            {
+                Console.WriteLine($"Enrollment for student with ID {studentId} in course with ID {courseId} not found.");
+            }
+        }
+
+        static void RemoveEnrollment(ApplicationDbContext context, int studentId, int courseId)
+        {
+            var enrollment = context.Enrollments.Find(studentId, courseId);
+
+            if(enrollment != null)
+            {
+                context.Enrollments.Remove(enrollment);
+                context.SaveChanges();
+                Console.WriteLine($"Enrollment for student with ID {studentId} in course with ID {courseId} has been removed.");
             }
             else
             {
