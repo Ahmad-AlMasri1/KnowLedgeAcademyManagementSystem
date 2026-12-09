@@ -21,6 +21,8 @@ namespace KnowLedgeAcademy
             //RemoveStudent(context, 102);
 
             //DisplayInstructorsWithCourses(context);
+            
+            //DisplayEnrollments(context);
         }
         static void AddData(ApplicationDbContext context)
         {
@@ -129,5 +131,15 @@ namespace KnowLedgeAcademy
                 }
             }
         }
+
+        static void DisplayEnrollments(ApplicationDbContext context)
+        {
+            var result = context.Enrollments.Include(e => e.Student).Include(e => e.Course).ToList();
+            foreach (var enrollment in result)
+            {
+                Console.WriteLine($"Student: {enrollment.Student.Name}, Course: {enrollment.Course.Title}, Enrolled Date: {enrollment.EnrolledDate}");
+            }
+        }
+
     }
 }
