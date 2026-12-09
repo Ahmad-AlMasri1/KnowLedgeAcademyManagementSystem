@@ -1,5 +1,6 @@
 ﻿using KnowLedgeAcademy.Data;
-
+using KnowLedgeAcademy.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace KnowLedgeAcademy
 {
@@ -9,6 +10,39 @@ namespace KnowLedgeAcademy
         {
             using var context = new ApplicationDbContext();
 
+            AddData(context);
+
+        }
+        static void AddData(ApplicationDbContext context)
+        {
+            context.Instructors.AddRange(
+                new Instructor { InstructorId = 10, Name = "Ahmad Almasri", Email = "ahmad.almasri@knowledgeacademy.com" },
+                new Instructor { InstructorId = 11, Name = "Jessy Emad", Email = "jessy.emad@knowledgeacademy.com" }
+            );
+
+            context.Cources.AddRange(
+                new Course { CourseId = 70, Title = "C# Fundamentals", Price = 150m, Duration = 30, InstructorId = 10 },
+                new Course { CourseId = 71, Title = "ASP.NET Core Web API", Price = 300m, Duration = 45, InstructorId = 10 },
+                new Course { CourseId = 72, Title = "SQL Server Essentials", Price = 200m, Duration = 25, InstructorId = 11 },
+                new Course { CourseId = 73, Title = "Web Development with React", Price = 350m, Duration = 40, InstructorId = 11 }
+            );
+
+            context.Students.AddRange(
+                new Student { StudentId = 100, Name = "Omar Khalil", Age = 21 },
+                new Student { StudentId = 101, Name = "Lina Haddad", Age = 23 },
+                new Student { StudentId = 102, Name = "Sami Nasser", Age = 27 }
+            );
+
+            context.Enrollments.AddRange(
+                new Enrollment { StudentId = 100, CourseId = 70, EnrolledDate = new DateOnly(2026, 1, 10) },
+                new Enrollment { StudentId = 100, CourseId = 71, EnrolledDate = new DateOnly(2026, 2, 5) },
+                new Enrollment { StudentId = 100, CourseId = 72, EnrolledDate = new DateOnly(2026, 3, 1) },
+                new Enrollment { StudentId = 101, CourseId = 70, EnrolledDate = new DateOnly(2026, 1, 15) },
+                new Enrollment { StudentId = 101, CourseId = 73, EnrolledDate = new DateOnly(2026, 2, 20) },
+                new Enrollment { StudentId = 102, CourseId = 72, EnrolledDate = new DateOnly(2026, 3, 12) }
+            );
+
+            context.SaveChanges();
         }
     }
 }
