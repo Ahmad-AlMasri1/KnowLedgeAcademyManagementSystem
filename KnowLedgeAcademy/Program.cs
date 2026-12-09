@@ -26,7 +26,9 @@ namespace KnowLedgeAcademy
 
             //DisplayCoursesWithPriceGreaterThan(context, 200m);
 
-            DisplayCoursesOrderedByDuration(context);
+            //DisplayCoursesOrderedByDuration(context);
+
+            DisplayStudentsOrderedByNameAndLessThanAge(context, 25);
         }
         static void AddData(ApplicationDbContext context)
         {
@@ -167,6 +169,22 @@ namespace KnowLedgeAcademy
             foreach (var course in result)
             {
                 Console.WriteLine($"IdCourse: {course.CourseId}, Title: {course.Title}, Duration: {course.Duration} hours, Price: {course.Price}, InstructorId: {course.InstructorId}");
+            }
+        }
+
+        static void DisplayStudentsOrderedByNameAndLessThanAge(ApplicationDbContext context, int age)
+        {
+            if(age > 0)
+            {
+                var result = context.Students.Where(s => s.Age < age).OrderBy(s => s.Name).Select(s => new { s.Name, s.Age }).ToList();
+                foreach (var student in result)
+                {
+                    Console.WriteLine($"Student: {student.Name}, Age: {student.Age}");
+                }
+            }
+            else
+            {
+                Console.WriteLine("Age must be greater than 0.");
             }
         }
     }
