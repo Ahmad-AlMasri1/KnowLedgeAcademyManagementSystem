@@ -23,6 +23,8 @@ namespace KnowLedgeAcademy
             //DisplayInstructorsWithCourses(context);
             
             //DisplayEnrollments(context);
+
+            DisplayCoursesWithPriceGreaterThan(context, 200m);
         }
         static void AddData(ApplicationDbContext context)
         {
@@ -138,6 +140,22 @@ namespace KnowLedgeAcademy
             foreach (var enrollment in result)
             {
                 Console.WriteLine($"Student: {enrollment.Student.Name}, Course: {enrollment.Course.Title}, Enrolled Date: {enrollment.EnrolledDate}");
+            }
+        }
+
+        static void DisplayCoursesWithPriceGreaterThan(ApplicationDbContext context, decimal price)
+        {
+            if(price > 0)
+            {
+                var result = context.Courses.Where(c => c.Price > price).Select(c => new { c.Title, c.Price }).ToList();
+                foreach(var course in result)
+                {
+                    Console.WriteLine($"Course: {course.Title}, Price: {course.Price}");
+                }
+            }
+            else
+            {
+                Console.WriteLine("Price must be greater than 0.");
             }
         }
 
