@@ -14,8 +14,8 @@ namespace KnowLedgeAcademy.Models
 
         public Student Student { get; set; }
 
-        public int CourceId { get; set; }
+        public int CourseId { get; set; }
 
-        public Cource Cource { get; set; }
+        public Course Course { get; set; }
     }
 }

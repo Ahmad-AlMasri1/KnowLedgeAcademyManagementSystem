@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace KnowLedgeAcademy.Migrations
 {
     /// <inheritdoc />
-    public partial class initial : Migration
+    public partial class Initial : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -15,8 +15,7 @@ namespace KnowLedgeAcademy.Migrations
                 name: "Instructors",
                 columns: table => new
                 {
-                    InstructorId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    InstructorId = table.Column<int>(type: "int", nullable: false),
                     Name = table.Column<string>(type: "varchar(100)", nullable: false),
                     Email = table.Column<string>(type: "varchar(150)", nullable: false)
                 },
@@ -29,8 +28,7 @@ namespace KnowLedgeAcademy.Migrations
                 name: "Students",
                 columns: table => new
                 {
-                    StudentId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    StudentId = table.Column<int>(type: "int", nullable: false),
                     Name = table.Column<string>(type: "varchar(100)", nullable: false),
                     Age = table.Column<int>(type: "int", nullable: false)
                 },
@@ -43,8 +41,7 @@ namespace KnowLedgeAcademy.Migrations
                 name: "Cources",
                 columns: table => new
                 {
-                    CourceId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    CourseId = table.Column<int>(type: "int", nullable: false),
                     Title = table.Column<string>(type: "varchar(100)", nullable: false),
                     Price = table.Column<decimal>(type: "decimal(10,2)", precision: 10, scale: 2, nullable: false),
                     Duration = table.Column<int>(type: "int", nullable: false),
@@ -52,7 +49,7 @@ namespace KnowLedgeAcademy.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Cources", x => x.CourceId);
+                    table.PrimaryKey("PK_Cources", x => x.CourseId);
                     table.ForeignKey(
                         name: "FK_Cources_Instructors_InstructorId",
                         column: x => x.InstructorId,
@@ -66,18 +63,18 @@ namespace KnowLedgeAcademy.Migrations
                 columns: table => new
                 {
                     StudentId = table.Column<int>(type: "int", nullable: false),
-                    CourceId = table.Column<int>(type: "int", nullable: false),
+                    CourseId = table.Column<int>(type: "int", nullable: false),
                     EnrolledDate = table.Column<DateOnly>(type: "date", nullable: false),
                     Grade = table.Column<decimal>(type: "decimal(4,1)", precision: 4, scale: 1, nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Enrollments", x => new { x.StudentId, x.CourceId });
+                    table.PrimaryKey("PK_Enrollments", x => new { x.StudentId, x.CourseId });
                     table.ForeignKey(
-                        name: "FK_Enrollments_Cources_CourceId",
-                        column: x => x.CourceId,
+                        name: "FK_Enrollments_Cources_CourseId",
+                        column: x => x.CourseId,
                         principalTable: "Cources",
-                        principalColumn: "CourceId",
+                        principalColumn: "CourseId",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Enrollments_Students_StudentId",
@@ -93,9 +90,9 @@ namespace KnowLedgeAcademy.Migrations
                 column: "InstructorId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Enrollments_CourceId",
+                name: "IX_Enrollments_CourseId",
                 table: "Enrollments",
-                column: "CourceId");
+                column: "CourseId");
         }
 
         /// <inheritdoc />

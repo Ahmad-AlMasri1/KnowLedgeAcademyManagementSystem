@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace KnowLedgeAcademy.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261209054328_initial")]
-    partial class initial
+    [Migration("20261209060701_Initial")]
+    partial class Initial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -25,13 +25,10 @@ namespace KnowLedgeAcademy.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("KnowLedgeAcademy.Models.Cource", b =>
+            modelBuilder.Entity("KnowLedgeAcademy.Models.Course", b =>
                 {
-                    b.Property<int>("CourceId")
-                        .ValueGeneratedOnAdd()
+                    b.Property<int>("CourseId")
                         .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CourceId"));
 
                     b.Property<int>("Duration")
                         .HasColumnType("int");
@@ -47,7 +44,7 @@ namespace KnowLedgeAcademy.Migrations
                         .IsRequired()
                         .HasColumnType("varchar(100)");
 
-                    b.HasKey("CourceId");
+                    b.HasKey("CourseId");
 
                     b.HasIndex("InstructorId");
 
@@ -59,7 +56,7 @@ namespace KnowLedgeAcademy.Migrations
                     b.Property<int>("StudentId")
                         .HasColumnType("int");
 
-                    b.Property<int>("CourceId")
+                    b.Property<int>("CourseId")
                         .HasColumnType("int");
 
                     b.Property<DateOnly>("EnrolledDate")
@@ -69,9 +66,9 @@ namespace KnowLedgeAcademy.Migrations
                         .HasPrecision(4, 1)
                         .HasColumnType("decimal(4,1)");
 
-                    b.HasKey("StudentId", "CourceId");
+                    b.HasKey("StudentId", "CourseId");
 
-                    b.HasIndex("CourceId");
+                    b.HasIndex("CourseId");
 
                     b.ToTable("Enrollments");
                 });
@@ -79,10 +76,7 @@ namespace KnowLedgeAcademy.Migrations
             modelBuilder.Entity("KnowLedgeAcademy.Models.Instructor", b =>
                 {
                     b.Property<int>("InstructorId")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("InstructorId"));
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -100,10 +94,7 @@ namespace KnowLedgeAcademy.Migrations
             modelBuilder.Entity("KnowLedgeAcademy.Models.Student", b =>
                 {
                     b.Property<int>("StudentId")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("StudentId"));
 
                     b.Property<int>("Age")
                         .HasColumnType("int");
@@ -117,10 +108,10 @@ namespace KnowLedgeAcademy.Migrations
                     b.ToTable("Students");
                 });
 
-            modelBuilder.Entity("KnowLedgeAcademy.Models.Cource", b =>
+            modelBuilder.Entity("KnowLedgeAcademy.Models.Course", b =>
                 {
                     b.HasOne("KnowLedgeAcademy.Models.Instructor", "Instructor")
-                        .WithMany("Cources")
+                        .WithMany("Courses")
                         .HasForeignKey("InstructorId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -130,9 +121,9 @@ namespace KnowLedgeAcademy.Migrations
 
             modelBuilder.Entity("KnowLedgeAcademy.Models.Enrollment", b =>
                 {
-                    b.HasOne("KnowLedgeAcademy.Models.Cource", "Cource")
+                    b.HasOne("KnowLedgeAcademy.Models.Course", "Course")
                         .WithMany("Enrollments")
-                        .HasForeignKey("CourceId")
+                        .HasForeignKey("CourseId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -142,19 +133,19 @@ namespace KnowLedgeAcademy.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Cource");
+                    b.Navigation("Course");
 
                     b.Navigation("Student");
                 });
 
-            modelBuilder.Entity("KnowLedgeAcademy.Models.Cource", b =>
+            modelBuilder.Entity("KnowLedgeAcademy.Models.Course", b =>
                 {
                     b.Navigation("Enrollments");
                 });
 
             modelBuilder.Entity("KnowLedgeAcademy.Models.Instructor", b =>
                 {
-                    b.Navigation("Cources");
+                    b.Navigation("Courses");
                 });
 
             modelBuilder.Entity("KnowLedgeAcademy.Models.Student", b =>

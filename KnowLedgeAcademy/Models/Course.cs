@@ -4,9 +4,9 @@ using System.Text;
 
 namespace KnowLedgeAcademy.Models
 {
-    internal class Cource
+    internal class Course
     {
-        public int CourceId { get; set; }
+        public int CourseId { get; set; }
 
         public string Title { get; set; }
 

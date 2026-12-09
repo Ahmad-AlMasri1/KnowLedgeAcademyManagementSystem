@@ -15,6 +15,6 @@ namespace KnowLedgeAcademy.Models
         public string Email { get; set; }
 
         
-        public List<Cource> Cources { get; set; }
+        public List<Course> Courses { get; set; }
     }
 }
