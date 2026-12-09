@@ -21,14 +21,17 @@ namespace KnowLedgeAcademy
             //RemoveStudent(context, 102);
 
             //DisplayInstructorsWithCourses(context);
-            
+
             //DisplayEnrollments(context);
 
             //DisplayCoursesWithPriceGreaterThan(context, 200m);
 
             //DisplayCoursesOrderedByDuration(context);
 
-            DisplayStudentsOrderedByNameAndLessThanAge(context, 25);
+            //DisplayStudentsOrderedByNameAndLessThanAge(context, 25);
+
+            //DisplayCoursesToInstructor(context, 10);
+
         }
         static void AddData(ApplicationDbContext context)
         {
@@ -186,6 +189,33 @@ namespace KnowLedgeAcademy
             {
                 Console.WriteLine("Age must be greater than 0.");
             }
+        }
+
+        static void DisplayCoursesToInstructor(ApplicationDbContext context, int instructorId)
+        {
+            if(instructorId > 0)
+            {
+                var instructor = context.Instructors.Find(instructorId);
+                if (instructor != null)
+                {
+                    Console.WriteLine($"Courses taught by Instructor: {instructor.Name} ({instructor.Email})");
+                    var result = context.Courses.Where(c => c.InstructorId == instructorId).Select(c => new { c.CourseId, c.Title, c.Price }).ToList();
+
+                    foreach (var course in result)
+                    {
+                        Console.WriteLine($"CourseId: {course.CourseId}, Course: {course.Title}, Price: {course.Price}");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine($"Instructor with ID {instructorId} not found.");
+                }
+            }
+            else
+            {
+                Console.WriteLine("Instructor ID must be greater than 0.");
+            }
+            
         }
     }
 }
