@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("KnowLedgeAcademy")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5d8985a709ed80b05dfe29205ae295153c8e2ced")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9b4183eeb0a7a6fce2282ab48dc993ef9fe9e0da")]
 [assembly: System.Reflection.AssemblyProductAttribute("KnowLedgeAcademy")]
 [assembly: System.Reflection.AssemblyTitleAttribute("KnowLedgeAcademy")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -14,6 +14,8 @@ namespace KnowLedgeAcademy
 
             //RaisePrice(context, 70);
 
+            //SetGrade(context, 101, 70, 90.5m);
+
         }
         static void AddData(ApplicationDbContext context)
         {
@@ -59,6 +61,21 @@ namespace KnowLedgeAcademy
             else
             {
                 Console.WriteLine($"Course with ID {courseId} not found.");
+            }
+        }
+
+        static void SetGrade(ApplicationDbContext context , int studentId, int courseId, decimal grade)
+        {
+            var enrollment = context.Enrollments.Find(studentId, courseId);
+            if(enrollment != null)
+            {
+                enrollment.Grade = grade;
+                context.SaveChanges();
+                Console.WriteLine($"Grade for student with ID {studentId} in course with ID {courseId} has been set to {grade}");
+            }
+            else
+            {
+                Console.WriteLine($"Enrollment for student with ID {studentId} in course with ID {courseId} not found.");
             }
         }
     }
