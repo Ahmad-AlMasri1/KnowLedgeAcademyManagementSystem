@@ -20,7 +20,7 @@ namespace KnowLedgeAcademy
 
             //RemoveStudent(context, 102);
 
-
+            //DisplayInstructorsWithCourses(context);
         }
         static void AddData(ApplicationDbContext context)
         {
@@ -114,6 +114,19 @@ namespace KnowLedgeAcademy
             else
             {
                 Console.WriteLine($"Student with ID {studentId} not found.");
+            }
+        }
+
+        static void DisplayInstructorsWithCourses(ApplicationDbContext context)
+        {
+            var result = context.Instructors.Include(i => i.Courses).ToList();
+            foreach (var instructor in result)
+            {
+                Console.WriteLine($"Instructor: {instructor.Name} ({instructor.Email})");
+                foreach (var course in instructor.Courses)
+                {
+                    Console.WriteLine($"\tCourse: {course.Title}, Price: {course.Price}, Duration: {course.Duration} days");
+                }
             }
         }
     }
